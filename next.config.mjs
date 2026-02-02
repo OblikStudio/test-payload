@@ -7,7 +7,7 @@ const withBundleAnalyzer = initBundleAnalyzer({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone',
+  // Your Next.js config here
 }
 
 export default withBundleAnalyzer(withPayload(nextConfig))

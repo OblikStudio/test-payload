@@ -9,8 +9,8 @@ export const Pages: CollectionConfig = {
       required: true,
     },
     {
-      name: 'text',
-      type: 'text',
+      name: 'lexicalText',
+      type: 'richText',
       required: true,
     },
   ],
