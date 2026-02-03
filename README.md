@@ -1,21 +1,30 @@
-# test-payload
+# Payload CMS Bug Reproduction: Missing Conflict Detection
 
-Example repo to play around with Payload CMS.
+This repository reproduces a bug where concurrent edits silently overwrite data
+in Payload CMS.
 
-## Usage
+## Quick Start
 
-**Payload _inside_ Docker (with docker-compose):**
+```bash
+pnpm install
+pnpm docker:prod
+```
 
-- `pnpm docker` for dev mode
-- `pnpm docker:prod` for building the container in prod mode
-- `pnpm docker:prod:lb` for a load-balanced setup
+Open http://localhost:3000/admin
 
-**Payload outside Docker:**
+## Reproduce the Bug
 
-1. Make sure you have MongoDB running and available on `localhost:27017`
-   - You could use Docker just for the DB:
-     ```bash
-     docker run --name mongodb -p 27017:27017 -d mongodb/mongodb-community-server:latest
-     ```
-2. `pnpm dev` for dev mode
-3. `pnpm build` then `node .next/standalone/server.js` for prod mode
+> On first run, create a user when prompted.
+
+1. Create a test page with Field A and Field B
+2. Open the page in two browser tabs
+3. **Tab 1**: Edit Field A → Publish
+4. **Tab 2** (don't refresh): Edit Field B → Publish
+5. **Result**: Field A is reverted — Tab 1's change is lost (but preserved in
+   Versions)
+
+## The Problem
+
+When saving, the entire document state from the browser is written to the
+database without checking if it changed since it was loaded. This causes silent
+data loss in multi-user environments.
