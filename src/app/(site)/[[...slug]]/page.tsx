@@ -22,8 +22,13 @@ export default async function Page({ params }: Props) {
 
   return (
     <section>
-      <h1>Visited page {url}</h1>
-      <main>{content.text}</main>
+      <h1>{content.slug}</h1>
+      <p>
+        <strong>Field A:</strong> {content.fieldA}
+      </p>
+      <p>
+        <strong>Field B:</strong> {content.fieldB}
+      </p>
     </section>
   )
 }
