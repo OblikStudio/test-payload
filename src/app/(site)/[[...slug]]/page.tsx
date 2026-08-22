@@ -13,8 +13,10 @@ export default async function Page({ params }: Props) {
   const payload = await getPayload({ config })
   const result = await payload.find({
     collection: 'pages',
+    draft: false,
     where: {
       slug: { equals: url },
+      _status: { equals: 'published' },
     },
   })
   const content = result?.docs[0]
