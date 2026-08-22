@@ -1,5 +1,5 @@
 {
-  "private": "true",
+  "private": true,
   "name": "test-payload",
   "version": "0.0.1",
   "description": "A blank template to get started with Payload 3.0",
@@ -11,7 +11,7 @@
     "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
-    "lint": "cross-env NODE_OPTIONS=--no-deprecation next lint",
+    "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "docker": "docker compose up --build --no-log-prefix --attach payload",
@@ -19,30 +19,30 @@
     "docker:prod:lb": "docker compose --file docker-compose.prod.lb.yml up --build"
   },
   "dependencies": {
-    "@next/bundle-analyzer": "15.4.10",
-    "@payloadcms/db-mongodb": "3.69.0",
-    "@payloadcms/next": "3.69.0",
-    "@payloadcms/payload-cloud": "3.69.0",
-    "@payloadcms/richtext-lexical": "3.69.0",
-    "@payloadcms/ui": "3.69.0",
-    "cross-env": "10.1.0",
-    "graphql": "16.12.0",
-    "next": "15.4.10",
-    "payload": "3.69.0",
-    "react": "19.1.2",
-    "react-dom": "19.1.2",
-    "sharp": "0.34.5"
+    "@next/bundle-analyzer": "16.3.0",
+    "@payloadcms/db-mongodb": "3.88.0",
+    "@payloadcms/next": "3.88.0",
+    "@payloadcms/richtext-lexical": "3.88.0",
+    "@payloadcms/ui": "3.88.0",
+    "cross-env": "7.0.3",
+    "dotenv": "16.4.7",
+    "graphql": "16.8.1",
+    "next": "16.3.0",
+    "payload": "3.88.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "sharp": "0.35.3"
   },
   "devDependencies": {
-    "@types/node": "24.10.0",
-    "@types/react": "19.1.17",
-    "@types/react-dom": "19.1.11",
-    "eslint": "9.39.1",
-    "eslint-config-next": "15.4.10",
-    "typescript": "5.9.3"
+    "@types/node": "22.19.9",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.16.0",
+    "eslint-config-next": "16.3.0",
+    "typescript": "5.7.3"
   },
   "volta": {
     "node": "22.14.0"
   },
-  "packageManager": "pnpm@10.4.1+sha512.c753b6c3ad7afa13af388fa6d808035a008e30ea9993f58c6663e2bc5ff21679aa834db094987129aa4d488b86df57f7b634981b2f827cdcacc698cc0cfb88af"
+  "packageManager": "pnpm@11.9.0+sha512.bd682d5d03fe525ef7c9fd6780c6884d1e756ac4c9c9fe00c538782824310dcf90e3ddc4f53835f06dfaebd5085e41855e0bcbb3b60de2ac5bbab89e5036f03b"
 }

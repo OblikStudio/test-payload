@@ -1,8 +1,8 @@
 import type { NextRequest } from 'next/server'
 
-export async function middleware(request: NextRequest) {
+export async function proxy(_request: NextRequest) {
   // Useful for debugging nginx:
-  // console.log(Object.fromEntries(request.headers))
+  // console.log(Object.fromEntries(_request.headers))
 }
 
 export const config = {
