@@ -2,6 +2,8 @@ import config from '@payload-config'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 
+import { RefreshRouteOnSave } from './RefreshRouteOnSave'
+
 type Props = {
   params: Promise<{ slug?: string[] }>
 }
@@ -22,6 +24,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <section>
+      <RefreshRouteOnSave />
       <h1>Visited page {url}</h1>
       <main>{content.text}</main>
     </section>
